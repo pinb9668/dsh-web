@@ -1,12 +1,14 @@
 {
-  "name": "@local/dsh-tunnel",
+  "name": "@morgan9668/dsh-tunnel",
   "version": "1.1.0",
-  "private": true,
   "type": "module",
+  "author": "chenzhao",
+  "license": "MIT",
   "description": "Reverse tunnel service for DeepSeek Harness: public URLs for local services, one-click Cpolar website access, automatic Cpolar client installation on Windows and macOS, agent tools, and a settings page.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
+    "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icons/task-notify-128.png"
   },
@@ -23,6 +25,7 @@
     "tests"
   ],
   "engines": {
+    "node": "^22.19.0 || >=24.0.0",
     "dsh": "^0.3.0-rc.4"
   },
   "dsh": {
@@ -34,5 +37,24 @@
       "immediately": true
     }
   },
-  "icon": "icons/task-notify-128.png"
+  "icon": "icons/task-notify-128.png",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pinb9668/dsh-tunnel.git"
+  },
+  "homepage": "https://github.com/pinb9668/dsh-tunnel#readme",
+  "bugs": {
+    "url": "https://github.com/pinb9668/dsh-tunnel/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "reverse-tunnel",
+    "cpolar",
+    "remote-access"
+  ]
 }

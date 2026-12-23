@@ -6,7 +6,7 @@
  */
 
 window.__ModuleLoader__.load({
-  id: '@local/dsh-tunnel',
+  id: '@morgan9668/dsh-tunnel',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
