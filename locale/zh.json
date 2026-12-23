@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH远程会话控制",
+    "description": "在公网安全打开完整的 DSH 工作区、会话与对话界面。在「设置 → DSH远程会话控制」中查看带 token 的公网登录链接、本地 51611 端口映射，配置自己的 Cpolar Authtoken（支持一键复制并打开 cpolar 官网；Windows / macOS 首次使用自动下载安装 cpolar 客户端），也可填入预留的 Cpolar 二级子域名固定公网地址。也支持 SSH、Cloudflare 与自建 VPS 中继。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

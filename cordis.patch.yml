@@ -1,0 +1,39 @@
+- insert:
+    - id: dsh-tunnel
+      name: '@local/dsh-tunnel'
+      config:
+        # Built-in self-hosted relay. role: none = do not run it (public tunnels
+        # below still work); both / client / server are for a relay you run on a
+        # machine with a public address. A local relay on 127.0.0.1 is NOT
+        # reachable from the internet.
+        role: none
+        server: ''
+        token: 'dsh-tunnel-local-token'
+        publicHost: 'tunnel.localhost'
+        bindHost: '127.0.0.1'
+        bindPort: 7000
+        publicBindHost: '127.0.0.1'
+        publicHttpPort: 8080
+        remotePortStart: 20000
+        remotePortEnd: 20100
+        autoStart: true
+        # Public tunnel providers for machines without a public address.
+        # ssh: outbound SSH reverse tunnel to localhost.run, random https URL.
+        sshHost: 'localhost.run'
+        sshUser: 'nokey'
+        sshPort: 22
+        # Cpolar official relay account credential (authtoken from dashboard.cpolar.com).
+        cpolarAuthtoken: 'ZDgyYTU4NzItMDI5My00MmZmLWJlMzAtMTFlMzVlYTBiYmJi'
+        cpolarRegion: 'cn'
+        # Register the active public hostname in the live DSH Connection
+        # service's trustedHosts array so the Web UI accepts requests through
+        # the public URL. Runtime only: no config rewrite, no Connection
+        # plugin restart. Normal DSH login is still required on the public URL.
+        manageTrustedHosts: true
+        tunnels:
+          - name: 'dsh-web'
+            provider: 'cpolar'
+            protocol: 'http'
+            localHost: '127.0.0.1'
+            localPort: 51611
+            enabled: true

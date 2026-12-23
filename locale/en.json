@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH remote session control",
+    "description": "Open the full DSH workspaces, sessions and conversations from a public address. In Settings > DSH remote session control, view the tokenized public login link and local port 51611 tunnel mappings, copy and open the cpolar website, configure your own Cpolar Authtoken, and pin a stable address with a reserved Cpolar subdomain. On Windows and macOS, the Cpolar client is downloaded and installed automatically on first use. SSH, Cloudflare and self-hosted VPS relays are also supported.",
+    "detail": "docs/DETAIL.md"
+  }
+}

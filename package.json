@@ -1,0 +1,38 @@
+{
+  "name": "@local/dsh-tunnel",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reverse tunnel service for DeepSeek Harness: public URLs for local services, one-click Cpolar website access, automatic Cpolar client installation on Windows and macOS, agent tools, and a settings page.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icons/task-notify-128.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "src",
+    "locale/*.json",
+    "docs",
+    "icons",
+    "README.md",
+    "tests"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "icon": "icons/task-notify-128.png"
+}
