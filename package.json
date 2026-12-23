@@ -1,5 +1,5 @@
 {
-  "name": "@morgan9668/dsh-tunnel",
+  "name": "@morgan9668/dsh-web",
   "version": "1.1.0",
   "type": "module",
   "author": "chenzhao",
@@ -44,11 +44,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pinb9668/dsh-tunnel.git"
+    "url": "git+https://github.com/pinb9668/dsh-web.git"
   },
-  "homepage": "https://github.com/pinb9668/dsh-tunnel#readme",
+  "homepage": "https://github.com/pinb9668/dsh-web#readme",
   "bugs": {
-    "url": "https://github.com/pinb9668/dsh-tunnel/issues"
+    "url": "https://github.com/pinb9668/dsh-web/issues"
   },
   "keywords": [
     "dsh-plugin",

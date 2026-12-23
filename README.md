@@ -1,4 +1,4 @@
-# DSH remote session control (`dsh-remote-call`)
+# DSH remote session control (`@morgan9668/dsh-web`)
 
 A self-hosted, cpolar-style reverse tunnel plugin for DeepSeek Harness. It exposes local services to the public internet and gives the agent and Web UI the same management operations.
 

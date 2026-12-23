@@ -1,5 +1,5 @@
 /**
- * @local/dsh-tunnel — self-hosted, cpolar-style reverse tunnel for DSH.
+ * @morgan9668/dsh-web — self-hosted, cpolar-style reverse tunnel for DSH.
  *
  * Host half: owns the TunnelManager, exposes agent tools, and serves the
  * same-origin management API consumed by the Client settings page.
@@ -13,7 +13,7 @@ export const name = 'dsh-tunnel';
 
 const API = '/api/dsh-tunnel';
 /** 「点个 star」按钮点星的仓库，写死避免用用户凭据点任意仓库。 */
-const STAR_REPO = 'pinb9668/dsh-tunnel';
+const STAR_REPO = 'pinb9668/dsh-web';
 
 function readJsonBody(request) {
   return new Promise((resolve, reject) => {

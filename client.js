@@ -1,12 +1,12 @@
 /**
- * @local/dsh-tunnel — browser half: Settings > DSH remote session control.
+ * @morgan9668/dsh-web — browser half: Settings > DSH remote session control.
  *
  * Uses only host theme tokens (--dsw-alias-*) and a same-origin management API
  * exposed by the Host half on ctx.webServer.
  */
 
 window.__ModuleLoader__.load({
-  id: '@morgan9668/dsh-tunnel',
+  id: '@morgan9668/dsh-web',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
@@ -16,7 +16,7 @@ window.__ModuleLoader__.load({
     const NS = 'dsh-tunnel';
     const API = '/api/dsh-tunnel';
     const CPOLAR_WEBSITE = 'https://www.cpolar.com/';
-    const STAR_REPO = 'https://github.com/pinb9668/dsh-tunnel';
+    const STAR_REPO = 'https://github.com/pinb9668/dsh-web';
 
     // 与 @morgan9668/dsh-task-notify 的 .tn-btn-star 保持完全一致。
     const STAR_CSS = `

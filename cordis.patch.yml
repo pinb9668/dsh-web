@@ -1,6 +1,6 @@
 - insert:
     - id: dsh-tunnel
-      name: '@morgan9668/dsh-tunnel'
+      name: '@morgan9668/dsh-web'
       config:
         # Built-in self-hosted relay. role: none = do not run it (public tunnels
         # below still work); both / client / server are for a relay you run on a
