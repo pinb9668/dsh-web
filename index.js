@@ -113,6 +113,11 @@ export function apply(ctx, config = {}) {
   // webServer and configEditor are sibling services that may publish after
   // this plugin activates; resolve both through inject before using them.
   ctx.inject?.(['connection', 'webServer'], scoped => {
+    try {
+      manager.syncDshWebPort(Number(new URL(scoped.webServer.getOrigin()).port) || 80);
+    } catch (error) {
+      log(`could not sync the DSH Web port: ${error.message}`);
+    }
     trustedHosts = new TrustedHostsBridge({
       connectionProvider: () => scoped.connection,
       webPortProvider: () => {
