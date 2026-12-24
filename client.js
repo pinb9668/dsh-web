@@ -122,12 +122,16 @@ window.__ModuleLoader__.load({
         cpolarTokenSourceNone: 'no authtoken configured',
         useDefaultToken: 'Reset to default authtoken',
         copyAndOpenCpolar: 'Copy & open Cpolar website',
-        cpolarFixedTitle: 'Fixed public address (optional)',
-        cpolarSubdomainLabel: 'Reserved Cpolar subdomain',
-        cpolarSubdomainPlaceholder: 'e.g. my-dsh',
-        cpolarSubdomainHint: 'Free Cpolar addresses change on reconnect. Reserve a subdomain in Cpolar (Basic plan or above) and enter it here to keep a stable address.',
-        cpolarSubdomainSave: 'Save',
-        cpolarSubdomainSaved: 'Saved. Reconnecting the tunnel…',
+        cpolarFixedTitle: 'Fixed public address',
+        cpolarSubdomainLabel: 'Cpolar subdomain or custom domain',
+        cpolarSubdomainPlaceholder: 'e.g. my-dsh or https://dsh.example.com',
+        cpolarSubdomainHint: 'Free Cpolar addresses change on reconnect. Enter a reserved Cpolar subdomain (Basic plan or above) or a custom domain already CNAME-mapped to Cpolar; the tunnel reconnects with that fixed address.',
+        cpolarSubdomainSave: 'Save & pin',
+        cpolarSubdomainSaved: 'Saved. Reconnecting the tunnel with the fixed address…',
+        cpolarFixedCurrent: 'Current public address: {url}',
+        cpolarFixedModeRandom: 'random',
+        cpolarFixedModeFixed: 'fixed',
+        cpolarFixedInvalid: 'Enter a valid subdomain or domain, for example my-dsh or https://dsh.example.com.',
         savingToken: 'Saving automatically…',
         tokenSaved: 'Saved',
         tokenSaveFailed: 'Save failed: {message}',
@@ -239,12 +243,16 @@ window.__ModuleLoader__.load({
         cpolarTokenSourceNone: '未配置 authtoken',
         useDefaultToken: '恢复使用默认 authtoken',
         copyAndOpenCpolar: '复制并打开cpolar官网',
-        cpolarFixedTitle: '固定公网地址（可选）',
-        cpolarSubdomainLabel: 'Cpolar 二级子域名',
-        cpolarSubdomainPlaceholder: '如 my-dsh',
-        cpolarSubdomainHint: '免费版公网地址会在重连后变化。在 cpolar 后台预留二级子域名（基础套餐及以上）后填写，即可固定地址。',
-        cpolarSubdomainSave: '保存',
-        cpolarSubdomainSaved: '已保存，隧道正在重连…',
+        cpolarFixedTitle: '固定公网地址',
+        cpolarSubdomainLabel: 'Cpolar 二级子域名或自定义域名',
+        cpolarSubdomainPlaceholder: '如 my-dsh 或 https://dsh.example.com',
+        cpolarSubdomainHint: '免费版公网地址会在重连后变化。填写 cpolar 后台预留的二级子域名（基础套餐及以上），或已 CNAME 到 cpolar 的自定义域名；保存后隧道会按固定地址重连。',
+        cpolarSubdomainSave: '保存并固定',
+        cpolarSubdomainSaved: '已保存，隧道正在按固定地址重连…',
+        cpolarFixedCurrent: '当前公网地址：{url}',
+        cpolarFixedModeRandom: '随机',
+        cpolarFixedModeFixed: '固定',
+        cpolarFixedInvalid: '请输入有效的子域名或域名，例如 my-dsh 或 https://dsh.example.com。',
         savingToken: '正在自动保存…',
         tokenSaved: '已保存',
         tokenSaveFailed: '保存失败：{message}',
@@ -913,18 +921,44 @@ window.__ModuleLoader__.load({
       ]);
     }
 
+    function parseCpolarFixedAddress(input) {
+      const text = String(input ?? '').trim();
+      if (!text) return { subdomain: '', hostname: '' };
+      let host = text;
+      if (/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) {
+        try { host = new URL(text).hostname; } catch { return null; }
+      } else if (text.includes('/')) {
+        try { host = new URL(`https://${text}`).hostname; } catch { return null; }
+      }
+      host = host.toLowerCase().replace(/\.$/, '');
+      if (!host) return null;
+      const cpolar = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.cpolar\.(?:cn|top|io|com)$/.exec(host);
+      if (cpolar) return { subdomain: cpolar[1], hostname: '' };
+      if (/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(host)) return { subdomain: host, hostname: '' };
+      if (/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(host)) {
+        return { subdomain: '', hostname: host };
+      }
+      return null;
+    }
+
     function CpolarFixedDomain({ tunnels, onAction }) {
       const target = (tunnels ?? []).find(item => item.provider === 'cpolar' && Number(item.localPort) === 51611);
-      const [value, setValue] = useState(target?.subdomain ?? '');
+      const configured = target?.hostname || target?.subdomain || '';
+      const [value, setValue] = useState(configured);
       const [saved, setSaved] = useState(false);
+      const [error, setError] = useState('');
       const [busy, setBusy] = useState(false);
-      useEffect(() => { setValue(target?.subdomain ?? ''); }, [target?.subdomain]);
+      useEffect(() => { setValue(configured); }, [configured]);
       if (!target) return null;
       const save = async () => {
-        const subdomain = value.trim().toLowerCase();
-        if (subdomain && !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(subdomain)) return;
+        const parsed = parseCpolarFixedAddress(value);
+        if (!parsed) {
+          setError(t('cpolarFixedInvalid'));
+          return;
+        }
         setBusy(true);
         setSaved(false);
+        setError('');
         try {
           const ok = await onAction('/tunnels', {
             name: target.name,
@@ -932,7 +966,8 @@ window.__ModuleLoader__.load({
             protocol: 'http',
             localHost: target.localHost,
             localPort: target.localPort,
-            subdomain,
+            subdomain: parsed.subdomain,
+            hostname: parsed.hostname,
             enabled: target.enabled !== false,
           });
           if (ok) setSaved(true);
@@ -943,7 +978,10 @@ window.__ModuleLoader__.load({
       return h('div', {
         style: { marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--dsw-alias-border-l1)' },
       }, [
-        h('div', { style: s.cardTitle }, t('cpolarFixedTitle')),
+        h('div', { style: s.cardTitle }, [
+          t('cpolarFixedTitle'),
+          h('span', { style: s.pill }, configured ? t('cpolarFixedModeFixed') : t('cpolarFixedModeRandom')),
+        ]),
         h('div', { style: { ...s.row, alignItems: 'flex-end' } }, [
           h('label', { style: { ...s.field, flex: '1 1 220px' } }, [
             h('span', { style: s.fieldLabel }, t('cpolarSubdomainLabel')),
@@ -958,12 +996,15 @@ window.__ModuleLoader__.load({
             }),
           ]),
           h('button', {
-            type: 'button', style: { ...s.btn, marginBottom: 1 }, disabled: busy || value.trim() === (target.subdomain ?? ''),
+            type: 'button', style: { ...s.btn, marginBottom: 1 }, disabled: busy,
             onClick: () => { void save(); },
           }, t('cpolarSubdomainSave')),
         ]),
+        h('div', { style: s.hint }, t('cpolarFixedCurrent', { url: target.publicUrl || '—' })),
         h('div', { style: s.hint }, t('cpolarSubdomainHint')),
         saved ? h('div', { style: { ...s.hint, ...s.ok } }, t('cpolarSubdomainSaved')) : null,
+        error ? h('div', { style: { ...s.hint, ...s.err } }, error) : null,
+        target.error ? h('div', { style: { ...s.hint, ...s.err } }, target.error) : null,
       ]);
     }
 
@@ -1012,8 +1053,8 @@ window.__ModuleLoader__.load({
               : null,
             copyFailed ? h('div', { style: { ...s.hint, color: 'var(--dsw-alias-state-error-primary)' } }, t('copyFailed')) : null,
           ])),
-        h(PortMappingList, { tunnels }),
         h(CpolarFixedDomain, { tunnels, onAction }),
+        h(PortMappingList, { tunnels }),
       ]);
     }
 
